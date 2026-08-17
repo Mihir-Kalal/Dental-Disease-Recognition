@@ -1,0 +1,13 @@
+train: train/images
+val: valid/images
+test: test/images
+
+nc: 31
+names: ['Bone Loss', 'Caries', 'Crown', 'Cyst', 'Filling', 'Fracture teeth', 'Implant', 'Malaligned', 'Mandibular Canal', 'Missing teeth', 'Periapical lesion', 'Permanent Teeth', 'Primary teeth', 'Retained root', 'Root Canal Treatment', 'Root Piece', 'Root resorption', 'Supra Eruption', 'TAD', 'abutment', 'attrition', 'bone defect', 'gingival former', 'impacted tooth', 'maxillary sinus', 'metal band', 'orthodontic brackets', 'permanent retainer', 'plating', 'post - core', 'wire']
+
+roboflow:
+  workspace: celldetection-ok5sm
+  project: dental-x-ray-panoramic-dataset
+  version: 2
+  license: CC BY 4.0
+  url: https://universe.roboflow.com/celldetection-ok5sm/dental-x-ray-panoramic-dataset/dataset/2

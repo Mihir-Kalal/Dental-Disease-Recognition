@@ -1,0 +1,21 @@
+# Virtual Environments
+venv/
+env/
+__pycache__/
+*.pyc
+
+# Datasets
+train/
+valid/
+test/
+
+# Weights & YOLO Runs (Too large for GitHub > 100MB)
+*.pt
+runs/
+
+# Uploads
+uploads/
+static/uploads/
+
+# OS Files
+.DS_Store

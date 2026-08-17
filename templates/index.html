@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dental Disease Recognition</title>
+    <style>
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            max-width: 800px;
+            margin: 50px auto;
+            text-align: center;
+        }
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            margin-bottom: 30px;
+        }
+        h1 { color: #2c3e50; margin-bottom: 30px; }
+        .upload-area {
+            border: 2px dashed #3498db;
+            padding: 40px;
+            border-radius: 8px;
+            background: #f9fbfc;
+            margin-bottom: 25px;
+        }
+        button {
+            background-color: #3498db; color: white; border: none;
+            padding: 12px 30px; font-size: 16px; border-radius: 6px; cursor: pointer;
+        }
+        button:hover { background-color: #2980b9; }
+        
+        /* Results Section */
+        .results-container {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        .disease-list {
+            text-align: left;
+            background: #eef2f5;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 5px solid #e74c3c;
+        }
+        .disease-list h3 { margin-top: 0; color: #2c3e50; }
+        .disease-list ul { font-size: 18px; margin-bottom: 0; }
+        img.result-image {
+            max-width: 100%;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Dental Disease Recognition</h1>
+        
+        <form method="post" enctype="multipart/form-data">
+            <div class="upload-area">
+                <p>Select a Panoramic X-Ray to detect dental diseases</p>
+                <input type="file" name="file" accept="image/*" required>
+            </div>
+            
+            <button type="submit">Upload & Predict</button>
+        </form>
+    </div>
+
+    <!-- This section only appears if an image was processed -->
+    {% if result_image %}
+    <div class="results-container">
+        
+        <div class="disease-list">
+            <h3>Detected Findings:</h3>
+            <ul>
+                {% for disease in diseases %}
+                    <li><strong>{{ disease }}</strong></li>
+                {% endfor %}
+            </ul>
+        </div>
+        
+        <h3>Annotated X-Ray</h3>
+        <!-- Loads the processed image from the static folder -->
+        <img src="{{ url_for('static', filename='uploads/' + result_image) }}" class="result-image" alt="Analyzed X-Ray">
+        
+    </div>
+    {% endif %}
+
+</body>
+</html>
